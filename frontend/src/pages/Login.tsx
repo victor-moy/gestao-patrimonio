@@ -20,16 +20,19 @@ export function Login({ falha = false }: { falha?: boolean }) {
   useEffect(() => {
     if (falhou) return;
     let ativo = true;
-    // Se a pergunta falhar, vale o caminho normal (Keycloak)
-    api
-      .get<{ loginDemo: boolean }>('/auth/config')
-      .then((c) => c.loginDemo)
-      .catch(() => false)
-      .then((ehDemo) => {
-        if (!ativo) return;
-        setDemo(ehDemo);
-        if (!ehDemo) irParaLoginInstitucional(API_URL);
-      });
+    async function verificarAmbiente() {
+      // Se a pergunta falhar, vale o caminho normal (Keycloak)
+      let ehDemo = false;
+      try {
+        ehDemo = (await api.get<{ loginDemo: boolean }>('/auth/config')).loginDemo;
+      } catch {
+        ehDemo = false;
+      }
+      if (!ativo) return;
+      setDemo(ehDemo);
+      if (!ehDemo) irParaLoginInstitucional(API_URL);
+    }
+    void verificarAmbiente();
     return () => {
       ativo = false;
     };
