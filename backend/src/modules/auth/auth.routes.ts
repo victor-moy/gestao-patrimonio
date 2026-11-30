@@ -1,4 +1,5 @@
 import { Response, Router } from 'express';
+import { z } from 'zod';
 import { autenticar } from '../../middlewares/auth';
 import { registrarAuditoria } from '../../services/auditoria.service';
 import { prisma } from '../../lib/prisma';
@@ -35,6 +36,24 @@ function lerCookie(cabecalho: string | undefined, nome: string) {
   const par = (cabecalho ?? '').split(';').map((c) => c.trim()).find((c) => c.startsWith(`${nome}=`));
   return par ? decodeURIComponent(par.slice(nome.length + 1)) : undefined;
 }
+
+// A tela de entrada pergunta se o ambiente é de demonstração (login único) antes de ir ao Keycloak.
+authRouter.get('/config', (_req, res) => {
+  res.json({ loginDemo: env.demoLoginUnico });
+});
+
+// Login único da demonstração: só existe com DEMO_LOGIN_UNICO=true (senão responde 404).
+const limiteLoginDemo = limitarFrequencia({
+  janelaMs: 15 * 60 * 1000,
+  max: 20,
+  mensagem: 'Muitas tentativas de login. Aguarde alguns minutos e tente novamente.',
+});
+const credenciaisDemo = z.object({ usuario: z.string().max(200), senha: z.string().max(200) });
+
+authRouter.post('/demo/login', env.rateLimitAtivo ? limiteLoginDemo : passa, async (req, res) => {
+  const { usuario, senha } = credenciaisDemo.parse(req.body);
+  res.json(await authService.entrarNaDemonstracao(usuario, senha));
+});
 
 // Login institucional: leva o navegador ao Keycloak. O cookie guarda state/nonce/PKCE só até o retorno.
 authRouter.get('/oidc/login', env.rateLimitAtivo ? limiteLoginPorIp : passa, async (_req, res) => {

@@ -1,9 +1,10 @@
+import { createHash, timingSafeEqual } from 'crypto';
 import jwt from 'jsonwebtoken';
 import { Perfil, Prisma } from '@prisma/client';
 import { prisma } from '../../lib/prisma';
 import { env } from '../../config/env';
 import { AppError } from '../../errors/AppError';
-import { permissoesValidas } from '../../lib/permissoes';
+import { permissoesValidas, TODAS_PERMISSOES } from '../../lib/permissoes';
 import type { AuthPayload, ImpersonadoPor } from '../../middlewares/auth';
 import { registrarAuditoria } from '../../services/auditoria.service';
 import type { IdentidadeKeycloak } from './oidc.service';
@@ -169,4 +170,40 @@ export async function impersonar(usuarioId: string, ator: AuthPayload) {
     throw new AppError('Este usuário não é de teste: só é possível entrar como usuários de teste.', 403);
   }
   return gerarSessao(usuario, original);
+}
+
+// Login único da demonstração (DEMO_LOGIN_UNICO): usuário e senha vindos do ambiente do servidor, e uma conta fixa de
+// Operador com todas as permissões, criada na primeira entrada e reativada/atualizada nas seguintes. Marcada como
+// "Usuário de teste" para o "Entrar como" funcionar.
+const hash = (valor: string) => createHash('sha256').update(valor).digest();
+
+// A conta no banco é sempre a mesma; o que se digita na tela é o usuário (DEMO_LOGIN_USUARIO), não um e-mail.
+const EMAIL_CONTA_DEMO = 'demo@sgp.local';
+
+export async function entrarNaDemonstracao(usuarioDigitado: string, senha: string) {
+  if (!env.demoLoginUnico) throw new AppError('Não encontrado.', 404);
+  // Compara os dois sempre (tempo constante), para não revelar qual deles errou
+  const usuarioOk = timingSafeEqual(hash(usuarioDigitado.trim().toLowerCase()), hash(env.demoLoginUsuario));
+  const senhaOk = timingSafeEqual(hash(senha), hash(env.demoLoginSenha));
+  if (!usuarioOk || !senhaOk) throw new AppError('Usuário ou senha incorretos.', 401);
+  const dados = {
+    nome: 'Demonstração',
+    perfil: Perfil.OPERADOR,
+    ativo: true,
+    usuarioTeste: true,
+    permissoes: [...TODAS_PERMISSOES],
+  };
+  const usuario = await prisma.usuario.upsert({
+    where: { email: EMAIL_CONTA_DEMO },
+    update: dados,
+    create: { ...dados, email: EMAIL_CONTA_DEMO, matricula: 'demo' },
+    include: { unidade: true, prestador: true },
+  });
+  await registrarAuditoria({
+    usuarioId: usuario.id,
+    acao: 'LOGIN_DEMONSTRACAO',
+    entidade: 'usuario',
+    entidadeId: usuario.id,
+  });
+  return gerarSessao(usuario);
 }

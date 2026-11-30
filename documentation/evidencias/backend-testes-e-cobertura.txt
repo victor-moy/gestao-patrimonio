@@ -1,0 +1,275 @@
+
+> sgp-backend@1.0.0 test:coverage
+> jest --runInBand --coverage
+
+ts-jest[config] (WARN) 
+    The "ts-jest" config option "isolatedModules" is deprecated and will be removed in v30.0.0. Please use "isolatedModules: true" in ./backend/tsconfig.json instead, see https://www.typescriptlang.org/tsconfig/#isolatedModules
+  
+PASS tests/solicitacoes.test.ts
+PASS tests/cadastros.test.ts
+PASS tests/manutencoes-civil.test.ts
+PASS tests/manutencoes.test.ts
+PASS tests/auth.test.ts
+PASS tests/relatos.test.ts
+PASS tests/triagem-chamados.test.ts
+PASS tests/seguranca.test.ts
+  ● Console
+
+    console.error
+      TypeError: Cannot read properties of undefined (reading 'map')
+          at map (./backend/src/modules/manutencoes/manutencoes.routes.ts:90:24)
+          at processTicksAndRejections (node:internal/process/task_queues:104:5)
+
+      18 |     return res.status(422).json({ mensagem });
+      19 |   }
+    > 20 |   console.error(err);
+         |           ^
+      21 |   return res
+      22 |     .status(500)
+      23 |     .json({ mensagem: 'Ocorreu um erro interno. Tente novamente ou contate o suporte.' });
+
+      at error (src/middlewares/error.ts:20:11)
+      at newFn (node_modules/express-async-errors/index.js:16:20)
+      at Layer.handle_error (node_modules/express/lib/router/layer.js:71:5)
+      at trim_prefix (node_modules/express/lib/router/index.js:326:13)
+      at node_modules/express/lib/router/index.js:286:9
+      at router.process_params (node_modules/express/lib/router/index.js:346:12)
+      at next (node_modules/express/lib/router/index.js:280:10)
+      at node_modules/express/lib/router/index.js:646:15
+      at next (node_modules/express/lib/router/index.js:265:14)
+      at next (node_modules/express/lib/router/route.js:141:14)
+      at node_modules/express-async-errors/index.js:18:44
+
+    console.error
+      TypeError: Cannot read properties of undefined (reading 'map')
+          at Object.map [as listarConversas] (./backend/src/modules/mensagens/mensagens.service.ts:236:17)
+          at processTicksAndRejections (node:internal/process/task_queues:104:5)
+          at ./backend/src/modules/mensagens/mensagens.routes.ts:79:12
+
+      18 |     return res.status(422).json({ mensagem });
+      19 |   }
+    > 20 |   console.error(err);
+         |           ^
+      21 |   return res
+      22 |     .status(500)
+      23 |     .json({ mensagem: 'Ocorreu um erro interno. Tente novamente ou contate o suporte.' });
+
+      at error (src/middlewares/error.ts:20:11)
+      at newFn (node_modules/express-async-errors/index.js:16:20)
+      at Layer.handle_error (node_modules/express/lib/router/layer.js:71:5)
+      at trim_prefix (node_modules/express/lib/router/index.js:326:13)
+      at node_modules/express/lib/router/index.js:286:9
+      at router.process_params (node_modules/express/lib/router/index.js:346:12)
+      at Immediate.next (node_modules/express/lib/router/index.js:280:10)
+      at Immediate._onImmediate (node_modules/express/lib/router/index.js:646:15)
+
+    console.error
+      TypeError: Cannot read properties of undefined (reading 'map')
+          at Object.map [as contarNaoLidas] (./backend/src/modules/mensagens/mensagens.service.ts:283:17)
+          at processTicksAndRejections (node:internal/process/task_queues:104:5)
+          at ./backend/src/modules/mensagens/mensagens.routes.ts:76:12
+
+      18 |     return res.status(422).json({ mensagem });
+      19 |   }
+    > 20 |   console.error(err);
+         |           ^
+      21 |   return res
+      22 |     .status(500)
+      23 |     .json({ mensagem: 'Ocorreu um erro interno. Tente novamente ou contate o suporte.' });
+
+      at error (src/middlewares/error.ts:20:11)
+      at newFn (node_modules/express-async-errors/index.js:16:20)
+      at Layer.handle_error (node_modules/express/lib/router/layer.js:71:5)
+      at trim_prefix (node_modules/express/lib/router/index.js:326:13)
+      at node_modules/express/lib/router/index.js:286:9
+      at router.process_params (node_modules/express/lib/router/index.js:346:12)
+      at next (node_modules/express/lib/router/index.js:280:10)
+      at node_modules/express/lib/router/index.js:646:15
+      at next (node_modules/express/lib/router/index.js:265:14)
+      at next (node_modules/express/lib/router/route.js:141:14)
+      at node_modules/express-async-errors/index.js:18:44
+
+PASS tests/ordem-servico.test.ts
+PASS tests/categorias-civis.test.ts
+PASS tests/orcamento-civil.test.ts
+PASS tests/reencaminhamento.test.ts
+PASS tests/mensagens.test.ts
+PASS tests/relatorios.test.ts
+PASS tests/atas-estoque-dashboard.test.ts
+PASS tests/manutencoes-civil-abertura.test.ts
+PASS tests/permissoes.test.ts
+  ● Console
+
+    console.error
+      TypeError: grupos is not iterable
+          at Object.grupos [as visaoGeral] (./backend/src/modules/relatorios/relatorios.service.ts:88:19)
+          at processTicksAndRejections (node:internal/process/task_queues:104:5)
+          at ./backend/src/modules/relatorios/relatorios.routes.ts:43:5
+
+      18 |     return res.status(422).json({ mensagem });
+      19 |   }
+    > 20 |   console.error(err);
+         |           ^
+      21 |   return res
+      22 |     .status(500)
+      23 |     .json({ mensagem: 'Ocorreu um erro interno. Tente novamente ou contate o suporte.' });
+
+      at error (src/middlewares/error.ts:20:11)
+      at newFn (node_modules/express-async-errors/index.js:16:20)
+      at Layer.handle_error (node_modules/express/lib/router/layer.js:71:5)
+      at trim_prefix (node_modules/express/lib/router/index.js:326:13)
+      at node_modules/express/lib/router/index.js:286:9
+      at router.process_params (node_modules/express/lib/router/index.js:346:12)
+      at next (node_modules/express/lib/router/index.js:280:10)
+      at node_modules/express/lib/router/index.js:646:15
+      at next (node_modules/express/lib/router/index.js:265:14)
+      at next (node_modules/express/lib/router/route.js:141:14)
+      at node_modules/express-async-errors/index.js:18:44
+
+    console.error
+      TypeError: Cannot read properties of undefined (reading 'filter')
+          at filter (./backend/src/modules/solicitacoes/solicitacoes.comum.ts:66:34)
+          at Object.listar (./backend/src/modules/solicitacoes/solicitacoes.consulta.ts:48:31)
+          at processTicksAndRejections (node:internal/process/task_queues:104:5)
+          at ./backend/src/modules/solicitacoes/solicitacoes.routes.ts:16:24
+
+      18 |     return res.status(422).json({ mensagem });
+      19 |   }
+    > 20 |   console.error(err);
+         |           ^
+      21 |   return res
+      22 |     .status(500)
+      23 |     .json({ mensagem: 'Ocorreu um erro interno. Tente novamente ou contate o suporte.' });
+
+      at error (src/middlewares/error.ts:20:11)
+      at newFn (node_modules/express-async-errors/index.js:16:20)
+      at Layer.handle_error (node_modules/express/lib/router/layer.js:71:5)
+      at trim_prefix (node_modules/express/lib/router/index.js:326:13)
+      at node_modules/express/lib/router/index.js:286:9
+      at router.process_params (node_modules/express/lib/router/index.js:346:12)
+      at next (node_modules/express/lib/router/index.js:280:10)
+      at node_modules/express/lib/router/index.js:646:15
+      at next (node_modules/express/lib/router/index.js:265:14)
+      at next (node_modules/express/lib/router/route.js:141:14)
+      at node_modules/express-async-errors/index.js:18:44
+
+PASS tests/manutencoes-bloqueio.test.ts
+PASS tests/importacao.test.ts
+PASS tests/prioridade-sla.test.ts
+PASS tests/avaliacao-saidas.test.ts
+PASS tests/configuracoes.test.ts
+PASS tests/numero.test.ts
+PASS tests/equipamentos.test.ts
+PASS tests/setores.test.ts
+PASS tests/inventario-painel.test.ts
+PASS tests/avisos.test.ts
+PASS tests/sinapi.test.ts
+PASS tests/resolucao-automatica.test.ts
+PASS tests/avisos-eventos.test.ts
+PASS tests/sla.test.ts
+-------------------------------------|---------|----------|---------|---------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+File                                 | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s                                                                                                                                                         
+-------------------------------------|---------|----------|---------|---------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+All files                            |   89.78 |    76.44 |   93.07 |   91.44 |                                                                                                                                                                           
+ src                                 |   97.56 |       75 |      80 |   97.56 |                                                                                                                                                                           
+  app.ts                             |   97.56 |       75 |      80 |   97.56 | 78-79                                                                                                                                                                     
+ src/config                          |   95.83 |    89.58 |     100 |   95.45 |                                                                                                                                                                           
+  env.ts                             |   95.83 |    89.58 |     100 |   95.45 | 33                                                                                                                                                                        
+ src/errors                          |     100 |        0 |     100 |     100 |                                                                                                                                                                           
+  AppError.ts                        |     100 |        0 |     100 |     100 | 4                                                                                                                                                                         
+ src/jobs                            |     100 |      100 |     100 |     100 |                                                                                                                                                                           
+  expirarSolicitacoes.job.ts         |     100 |      100 |     100 |     100 |                                                                                                                                                                           
+  resolverRetornosSemResposta.job.ts |     100 |      100 |     100 |     100 |                                                                                                                                                                           
+ src/lib                             |   82.52 |    62.16 |   77.27 |   81.72 |                                                                                                                                                                           
+  numero.ts                          |     100 |      100 |     100 |     100 |                                                                                                                                                                           
+  permissoes.ts                      |     100 |      100 |     100 |     100 |                                                                                                                                                                           
+  uploads.ts                         |   79.54 |    53.33 |   73.68 |   79.26 | 32-42,79-87,116-117,125-127,144                                                                                                                                           
+ src/middlewares                     |   93.45 |     86.2 |     100 |   95.83 |                                                                                                                                                                           
+  auth.ts                            |    97.5 |    92.59 |     100 |     100 | 34-98                                                                                                                                                                     
+  error.ts                           |     100 |       75 |     100 |     100 | 17                                                                                                                                                                        
+  rateLimit.ts                       |   83.33 |       75 |     100 |   93.75 | 20                                                                                                                                                                        
+  rbac.ts                            |   92.59 |    83.33 |     100 |    91.3 | 12,27                                                                                                                                                                     
+  validate.ts                        |   91.66 |      100 |     100 |   91.66 | 17                                                                                                                                                                        
+ src/modules/arquivos                |      75 |       50 |     100 |   77.77 |                                                                                                                                                                           
+  arquivos.routes.ts                 |      75 |       50 |     100 |   77.77 | 75-79,86-92,99-104                                                                                                                                                        
+ src/modules/atas                    |   84.44 |    73.33 |      80 |   86.04 |                                                                                                                                                                           
+  atas.routes.ts                     |   84.44 |    73.33 |      80 |   86.04 | 46,121-132                                                                                                                                                                
+ src/modules/auth                    |   78.01 |    66.25 |   82.05 |   77.64 |                                                                                                                                                                           
+  auth.routes.ts                     |   86.44 |       64 |   85.71 |   85.45 | 24,62-69,82-83,90-94                                                                                                                                                      
+  auth.service.ts                    |     100 |    94.59 |     100 |     100 | 94-96                                                                                                                                                                     
+  oidc.service.ts                    |   47.69 |    11.11 |   61.53 |   47.36 | 29-44,59-70,78,87-103,113-115,123-125                                                                                                                                     
+ src/modules/avisos                  |     100 |      100 |     100 |     100 |                                                                                                                                                                           
+  avisos.routes.ts                   |     100 |      100 |     100 |     100 |                                                                                                                                                                           
+ src/modules/categorias              |   64.89 |    28.57 |   72.72 |   72.61 |                                                                                                                                                                           
+  categorias.routes.ts               |   64.89 |    28.57 |   72.72 |   72.61 | 36,70-71,101-109,147-150,174-194,202-218                                                                                                                                  
+ src/modules/categorias-civis        |   95.94 |    84.37 |     100 |     100 |                                                                                                                                                                           
+  categorias-civis.routes.ts         |   95.94 |    84.37 |     100 |     100 | 102-121,146                                                                                                                                                               
+ src/modules/configuracoes           |     100 |    94.11 |     100 |     100 |                                                                                                                                                                           
+  configuracoes.routes.ts            |     100 |    94.11 |     100 |     100 | 41                                                                                                                                                                        
+ src/modules/contratos               |    91.3 |    87.32 |   82.75 |   93.22 |                                                                                                                                                                           
+  contratos.routes.ts                |   90.55 |    87.09 |   81.48 |   92.66 | 38-39,66,69-71,174-175,268                                                                                                                                                
+  saldo.ts                           |     100 |    88.88 |     100 |     100 | 19                                                                                                                                                                        
+ src/modules/dashboard               |   99.37 |    79.77 |   96.87 |    99.3 |                                                                                                                                                                           
+  dashboard.routes.ts                |     100 |       50 |     100 |     100 | 17-18                                                                                                                                                                     
+  dashboard.service.ts               |   99.32 |    81.17 |   96.66 |   99.24 | 137                                                                                                                                                                       
+ src/modules/equipamentos            |   95.08 |    72.91 |   95.83 |   98.13 |                                                                                                                                                                           
+  equipamentos.routes.ts             |   97.05 |      100 |     100 |   96.96 | 45                                                                                                                                                                        
+  equipamentos.service.ts            |   92.72 |    77.41 |     100 |   98.03 | 106                                                                                                                                                                       
+  inventario-painel.service.ts       |   96.96 |     62.5 |    87.5 |     100 | 11,34-36                                                                                                                                                                  
+ src/modules/estoque                 |   51.02 |    29.41 |      50 |   52.59 |                                                                                                                                                                           
+  categorizacao.ts                   |      30 |        0 |       0 |   33.33 | 102,109-115                                                                                                                                                               
+  estoque.importacao.service.ts      |   11.47 |        0 |       0 |    12.5 | 22-157                                                                                                                                                                    
+  estoque.routes.ts                  |   85.52 |    51.72 |   84.61 |   87.14 | 32,40,49-58                                                                                                                                                               
+ src/modules/importacao              |   91.76 |    54.83 |   93.33 |   94.59 |                                                                                                                                                                           
+  importacao.routes.ts               |   94.73 |    33.33 |   66.66 |   94.73 | 16                                                                                                                                                                        
+  importacao.service.ts              |    90.9 |       60 |     100 |   94.54 | 44,50,54                                                                                                                                                                  
+ src/modules/manutencoes             |   91.15 |    78.73 |   95.98 |   93.54 |                                                                                                                                                                           
+  manutencoes.orcamento.ts           |    94.8 |    68.75 |     100 |   98.55 | 61                                                                                                                                                                        
+  manutencoes.os.ts                  |   96.15 |    82.14 |     100 |     100 | 33,39-49,69,105                                                                                                                                                           
+  manutencoes.prazo.ts               |     100 |    95.83 |     100 |     100 | 82,89                                                                                                                                                                     
+  manutencoes.reencaminhamento.ts    |   92.45 |    78.94 |     100 |   95.95 | 27,132,215,218                                                                                                                                                            
+  manutencoes.routes.ts              |   98.14 |     90.9 |   95.16 |   99.49 | 321                                                                                                                                                                       
+  manutencoes.service.ts             |   86.02 |    73.62 |   93.68 |   88.74 | 181,268,516,519,535-556,558-561,564-565,577,593-601,620-622,657,688-708,731,748,906,956,959-978,997,1057,1129,1138,1142,1390,1406,1409,1455,1495,1534,1596,1629,1712,1726 
+  manutencoes.triagem.ts             |     100 |    90.69 |     100 |     100 | 116,179,245-247                                                                                                                                                           
+ src/modules/mensagens               |   98.37 |    77.55 |    93.1 |   98.27 |                                                                                                                                                                           
+  mensagens.routes.ts                |   94.87 |    46.66 |   81.81 |   94.73 | 21,30                                                                                                                                                                     
+  mensagens.service.ts               |     100 |    83.13 |     100 |     100 | 38,54,135,149,159,240-253,263-264                                                                                                                                         
+ src/modules/prestadores             |   79.54 |    63.63 |      80 |      85 |                                                                                                                                                                           
+  prestadores.routes.ts              |   79.54 |    63.63 |      80 |      85 | 64-76                                                                                                                                                                     
+ src/modules/relatorios              |   97.03 |     82.7 |   95.58 |    97.4 |                                                                                                                                                                           
+  relatorios.routes.ts               |   98.07 |    94.44 |     100 |   97.91 | 92                                                                                                                                                                        
+  relatorios.service.ts              |   96.78 |    80.59 |   94.64 |   97.26 | 264,413-414,614,617                                                                                                                                                       
+ src/modules/relatos                 |   98.52 |    85.24 |   96.55 |   98.34 |                                                                                                                                                                           
+  relatos.routes.ts                  |   97.01 |    76.66 |   92.85 |   96.72 | 81,125                                                                                                                                                                    
+  relatos.service.ts                 |     100 |    93.54 |     100 |     100 | 79-87                                                                                                                                                                     
+ src/modules/servicos-contrato       |    87.8 |    71.42 |     100 |   91.89 |                                                                                                                                                                           
+  servicos-contrato.routes.ts        |    87.8 |    71.42 |     100 |   91.89 | 85-93                                                                                                                                                                     
+ src/modules/setores                 |   72.91 |    69.23 |      80 |   77.27 |                                                                                                                                                                           
+  setores.routes.ts                  |   72.91 |    69.23 |      80 |   77.27 | 47,68-80,92-100                                                                                                                                                           
+ src/modules/sinapi                  |     100 |      100 |     100 |     100 |                                                                                                                                                                           
+  sinapi.routes.ts                   |     100 |      100 |     100 |     100 |                                                                                                                                                                           
+ src/modules/solicitacoes            |   91.26 |    75.86 |   98.87 |   91.82 |                                                                                                                                                                           
+  solicitacoes.comum.ts              |   96.42 |    85.71 |     100 |      96 | 99                                                                                                                                                                        
+  solicitacoes.consulta.ts           |   95.65 |    79.31 |     100 |     100 | 15-20,56,89-92                                                                                                                                                            
+  solicitacoes.criacao.ts            |   83.57 |    62.71 |     100 |   83.47 | 48,79,89,92,127,136,139,172,176,184,219,222,234,265,268,271,274,283,291,322                                                                                               
+  solicitacoes.decisao.ts            |   94.59 |    81.81 |     100 |   95.45 | 137,156,159,163,227                                                                                                                                                       
+  solicitacoes.execucao.ts           |   91.21 |       80 |   95.45 |   91.03 | 25,95,103,115,125,171,176,366,369,397,422,434-435                                                                                                                         
+  solicitacoes.routes.ts             |     100 |      100 |     100 |     100 |                                                                                                                                                                           
+  solicitacoes.service.ts            |     100 |      100 |     100 |     100 |                                                                                                                                                                           
+ src/modules/unidades                |   96.66 |    82.35 |     100 |     100 |                                                                                                                                                                           
+  unidades.routes.ts                 |   96.66 |    82.35 |     100 |     100 | 20,115,145                                                                                                                                                                
+ src/modules/usuarios                |   97.67 |    91.93 |     100 |   98.73 |                                                                                                                                                                           
+  administrador.ts                   |     100 |      100 |     100 |     100 |                                                                                                                                                                           
+  usuarios.routes.ts                 |    97.4 |    91.66 |     100 |   98.57 | 128                                                                                                                                                                       
+ src/services                        |   93.82 |       73 |   98.36 |   95.67 |                                                                                                                                                                           
+  auditoria.service.ts               |     100 |    85.71 |     100 |     100 | 10-12                                                                                                                                                                     
+  avisos.eventos.ts                  |    96.7 |    69.23 |     100 |     100 | 56-145,174,180-181,328-359,379-387                                                                                                                                        
+  avisos.service.ts                  |     100 |       90 |     100 |     100 | 94,136                                                                                                                                                                    
+  notificacao.service.ts             |   52.94 |    14.28 |      50 |   56.25 | 10-18,29-40                                                                                                                                                               
+-------------------------------------|---------|----------|---------|---------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Test Suites: 2 skipped, 31 passed, 31 of 33 total
+Tests:       10 skipped, 700 passed, 710 total
+Snapshots:   0 total
+Time:        10.977 s, estimated 12 s
+Ran all test suites.
