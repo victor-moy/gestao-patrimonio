@@ -369,3 +369,55 @@ describe('Cookie do login institucional não serve de token de sessão', () => {
     }
   });
 });
+
+describe('Login único da demonstração (DEMO_LOGIN_UNICO)', () => {
+  // `env` é lido a cada chamada: ligar a flag no teste equivale a subir o servidor com ela
+  const { env } = jest.requireActual('../src/config/env') as typeof import('../src/config/env');
+  const credenciais = { usuario: 'demoday', senha: 'senha-da-demo' };
+  afterEach(() => {
+    env.demoLoginUnico = false;
+  });
+  function ligar() {
+    env.demoLoginUnico = true;
+    env.demoLoginUsuario = credenciais.usuario;
+    env.demoLoginSenha = credenciais.senha;
+  }
+
+  it('com a flag desligada, /auth/config avisa e o login único responde 404 sem tocar no banco', async () => {
+    expect((await request(app).get('/auth/config')).body).toEqual({ loginDemo: false });
+    const res = await request(app).post('/auth/demo/login').send(credenciais);
+    expect(res.status).toBe(404);
+    expect(prismaMock.usuario.upsert).not.toHaveBeenCalled();
+  });
+
+  it('com a flag ligada, usuário e senha certos entram como Operador com todas as permissões e auditam', async () => {
+    ligar();
+    prismaMock.usuario.upsert.mockImplementation((async ({ create }: { create: Record<string, unknown> }) => ({
+      id: 'demo-1',
+      ...create,
+      unidadeId: null,
+      prestadorId: null,
+      unidade: null,
+      prestador: null,
+    })) as never);
+    expect((await request(app).get('/auth/config')).body).toEqual({ loginDemo: true });
+    const res = await request(app).post('/auth/demo/login').send(credenciais);
+    expect(res.status).toBe(200);
+    expect(res.body.usuario.perfil).toBe('OPERADOR');
+    expect(res.body.usuario.permissoes).toContain('USUARIOS_ADMINISTRAR');
+    expect(prismaMock.logAuditoria.create.mock.calls[0][0].data.acao).toBe('LOGIN_DEMONSTRACAO');
+    const payload = jwt.decode(res.body.token) as { perfil: string; permissoes: string[] };
+    expect(payload.perfil).toBe('OPERADOR');
+    expect(payload.permissoes.length).toBeGreaterThan(5);
+  });
+
+  it('senha ou usuário errados são recusados (401) sem criar sessão nem tocar no banco', async () => {
+    ligar();
+    const senhaErrada = await request(app).post('/auth/demo/login').send({ ...credenciais, senha: 'outra' });
+    const usuarioErrado = await request(app).post('/auth/demo/login').send({ ...credenciais, usuario: 'outro' });
+    expect(senhaErrada.status).toBe(401);
+    expect(usuarioErrado.status).toBe(401);
+    expect(senhaErrada.body.token).toBeUndefined();
+    expect(prismaMock.usuario.upsert).not.toHaveBeenCalled();
+  });
+});

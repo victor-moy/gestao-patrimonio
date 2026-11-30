@@ -1,4 +1,5 @@
 import { render, screen, waitFor } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { App } from '../App';
 import { setToken } from '../api/client';
@@ -25,6 +26,23 @@ describe('Login institucional (Keycloak)', () => {
     expect(screen.queryByRole('heading', { name: 'Gestão Patrimonial' })).not.toBeInTheDocument();
     await waitFor(() => expect(irParaLoginInstitucional).toHaveBeenCalledWith('/api'));
     expect(screen.getByRole('status')).toHaveTextContent('Carregando');
+  });
+
+  it('na demonstração mostra o formulário de usuário e senha, não vai ao Keycloak e entra com as credenciais', async () => {
+    const { recarregarNoInicio } = await import('../utils/navegacao');
+    const chamadas = mockFetch({
+      '/auth/config': { body: { loginDemo: true } },
+      '/auth/demo/login': { body: { token: 'token-demo' } },
+    });
+    render(<App />);
+    await userEvent.type(await screen.findByLabelText('Usuário'), 'demoday');
+    await userEvent.type(screen.getByLabelText('Senha'), 'segredo123');
+    await userEvent.click(screen.getByRole('button', { name: 'Entrar' }));
+    await waitFor(() => expect(localStorage.getItem('sgp_token')).toBe('token-demo'));
+    const envio = chamadas.find((c) => c.url.includes('/auth/demo/login'));
+    expect(JSON.parse(String(envio?.init?.body))).toEqual({ usuario: 'demoday', senha: 'segredo123' });
+    expect(recarregarNoInicio).toHaveBeenCalled();
+    expect(irParaLoginInstitucional).not.toHaveBeenCalled();
   });
 
   it('se o login falhou, mostra o erro com "Tentar novamente" e não redireciona sozinho (sem ciclo)', async () => {
